@@ -43,8 +43,6 @@ Update paths below if your commit tree differs:
 ├── Code_main.gs
 ├── Dialog.html
 └── README.md
-
-
 ```
 
 ## Earlier Prototype
