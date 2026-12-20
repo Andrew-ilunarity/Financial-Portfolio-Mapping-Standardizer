@@ -29,23 +29,27 @@ Update paths below if your commit tree differs:
 
 ```text
 .
-├── README.md
-├── Code_main.gs
-├── Dialog.html
-├── samples/
-│   └── sample_portfolio.csv
-└── archive/
+├── examples/
+│   └── Шаблон 2 лоти.xlsx
+├── archive/
     └── v1-desktop/
         ├── README.md
         ├── app.py
+        ├── Dashboard.pbix
+        ├── input example.csv
+        ├── output example.parquet
         ├── config/
         └── scripts/
+├── Code_main.gs
+├── Dialog.html
+└── README.md
+
 
 ```
 
 ## Earlier Prototype
 
-An earlier desktop build is documented separately as an existence/mechanics note in [archive/v1-desktop/README.md](https://www.google.com/search?q=archive/v1-desktop/README.md).
+An earlier desktop build is documented separately as an existence/mechanics note in [archive/v1-desktop/README.md](https://github.com/Andrew-ilunarity/Financial-Portfolio-Mapping-Standardizer/tree/main/archive/v1-desktop#readme).
 
 ## Limitations
 
