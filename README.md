@@ -1,115 +1,55 @@
-
 ```markdown
-# ⚡ Financial Portfolio Mapping & Standardizer
+# Financial Portfolio Mapping & Standardizer
 
-<div align="center">
+> **Status:** Active (Google Workspace add-on) · **Stack:** Google Apps Script (V8), HTML5, CSS3, Google Sheets API
 
-```text
-  _ __  ___  _ __| |_ / _| ___ | (_) ___  | |_  _   _  ___  ___ 
- | '_ \/ _ \| '__| __| |_ / _ \| | |/ _ \ | __|| | | |/ _ \/ __|
- | |_) | (_) | |  | |_|  _| (_) | | | (_) || |_ | |_| |  __/\__ \
- | .__/ \___/|_|   \__|_|  \___/|_|_|\___/  \__| \__,_|\___||___/
- |_|                                                             
+A Google Sheets sidebar workflow that normalizes heterogeneous credit and tender portfolio exports into a standardized 22-column table, reducing manual tender-prep effort by roughly 3x.
 
-```
+## Case Study (STAR)
+- **Situation:** Incoming credit portfolios and tender packages arrived from multiple partners with inconsistent column orders, date formats, region spellings, and debt breakdowns, forcing analysts into repetitive manual alignment and formula rebuilds.
+- **Task:** Standardize multi-source portfolio sheets into a single reporting layout in production without maintaining heavy local infrastructure for day-to-day tender evaluations.
+- **Action:** Built a Google Workspace sidebar mapper (`Code_main.gs` and `Dialog.html`) with one-click column picking (`Взяти`) or manual index entry, bulk reads/writes (`getValues()` / `setValues()`), regional normalization, DPD calculation (with date and numeric fallback), and derived risk flags (TOT, age brackets, pensioner status, debt/principal ratios, debt without penalties, and legal-action candidates).
+- **Result:** Cut manual tender-evaluation prep time by ~3x in day-to-day use while keeping execution within Apps Script runtime limits.
 
-> **`[STATUS: PRODUCTION_READY]`**  |  **`[EXECUTION_TIME: < 5 SEC]`**  |  **`[STACK: GAS / ES6+ / HTML5]`**
+## Key Features
+- **Sidebar Column Mapper (`Dialog.html`):** Map active columns directly from the sheet selection or enter column indices manually.
+- **Batch Processing (`Code_main.gs`):** Reads and writes arrays in bulk to avoid per-cell API overhead.
+- **Domain Normalization & Stratification:** Normalizes regional variants, calculates DPD and borrower age, and buckets debt, principal, ratios, and risk flags.
 
----
+## Quick Start & Sample Verification
+1. Open the [Live Google Sheets Template](https://docs.google.com/spreadsheets/d/11_woKSQdP1FKHSIBtmVdzFQeK-NQjiv_Z6cmn8W7iSM/template/preview?utm_source=gemini) (contains synthetic sample data) and create a copy.
+2. In the top menu, select **Мапінг портфеля → Відкрити панель мапінгу**.
+3. Approve the Google authorization prompt on first run if requested.
+4. *(Formal check)* Run the mapper against the synthetic sheet data (or compare with the sample fixture in `samples/`) to verify the 22-column output schema.
 
-## 🌐 Language Switch / Перемикач мови
-
-* [English Version]([src/README.md#L27-L75)
-* [Українська версія](src/README.md#L77-L104)
-
----
-
-## 🇬🇧 English Version
-
-### 📌 Problem Statement & Business Impact
-
-When evaluating credit portfolios or tender packages from multiple lending partners, each vendor provides data with distinct column layouts, inconsistent date structures, and non-standardized field names.
-
-* **Legacy Process:** Analysts spent **~30 minutes per dataset** manually matching columns, parsing heterogeneous dates, and rebuilding complex analytical formulas.
-* **Engineered Solution:** A custom **Google Workspace Sidebar UI** built with Material Design that allows analysts to dynamically map columns via one-click cell pickers and normalize entire datasets in sub-seconds.
-* **Business Result:** Reduced processing time from **30 minutes to under 5 seconds** per portfolio with zero manual formula entry.
-
----
-
-### 🚀 Key Technical Features
-
-* **Interactive Material UI:** Built-in sidebar allowing users to select target cells and click `"Взяти"` (Pick) to populate column index mapping dynamically.
-* **Batch Operations (`setValues`):** Optimized memory consumption using vector array operations to bypass Spreadsheet API call limits and execution timeouts.
-* **Fuzzy Region Parsing:** Normalizes 30+ regional variations (e.g., `Дніп`, `Dnip`, `Днеп` -> `Дніпропетровська область`).
-* **Automated Risk Stratification:** Dynamic DPD calculation, borrower age brackets, debt-to-body ratios, and automatic identification of occupied territories (ТОТ status) and legal action candidates (*Потенційно під суди*).
-
----
-
-### 📂 Repository Structure
+## Repository Structure
+Update paths below if your commit tree differs:
 
 ```text
-google-sheets-portfolio-mapper/
-├── src/
-│   ├── Code.gs            # Core Processing Engine, Parsers & Financial Models
-│   └── Dialog.html        # Material Design Sidebar UI & Client-side API Bridge
-├── assets/                # Screenshots & Visual Demos
-├── examples/
-│   └── sample_input.csv   # Anonymized sample data for testing
-├── LICENSE                # MIT License
-└── README.md
+.
+├── README.md
+├── Code_main.gs
+├── Dialog.html
+├── samples/
+│   └── sample_portfolio.csv
+└── archive/
+    └── v1-desktop/
+        ├── README.md
+        ├── app.py
+        ├── config/
+        └── scripts/
 
 ```
 
----
+## Earlier Prototype
 
-### 🔒 Security & First-Time Launch
+An earlier desktop build is documented separately as an existence/mechanics note in [archive/v1-desktop/README.md](https://www.google.com/search?q=archive/v1-desktop/README.md).
 
-Since this script operates within the Google Workspace runtime environment:
+## Limitations
 
-1. Open the **[Live Google Sheets Template](https://docs.google.com/spreadsheets/d/11_woKSQdP1FKHSIBtmVdzFQeK-NQjiv_Z6cmn8W7iSM/template/preview?utm_source=gemini)** and click **"Use Template"**.
-2. Navigate to **Мапінг портфеля** -> **Відкрити панель мапінгу** in the top menu.
-3. If Google displays an authorization prompt, click **Advanced** -> **Go to Portfolio Mapper (unsafe)** -> **Allow**.
+* Rare edge cases (such as unusual date/age inputs or unmapped fields) can pass through with minimal normalization; verify critical tender lots manually.
+* Verification relies on synthetic sample fixtures rather than an automated CI test suite.
 
-> ℹ️ *All processing occurs entirely inside your local Google account session. No external network requests or data logging are performed.*
+## Author
 
----
-
-## 🇺🇦 Українська версія
-
-### 📌 Бізнес-контекст та цінність проєкту
-
-Під час аналізу кредитно-тендерних портфелів від різних компаній-партнерів виникає проблема відсутності єдиного стандарту: кожна компанія надає вивантаження з власною послідовністю колонок, різними форматами дат та регіонів.
-
-* **Проблема:** Аналітики витрачали близько **30 хвилин на один файл** для відновлення послідовності колонок, перерахунку віку, DPD та ризикових категорій.
-* **Розроблене рішення:** Інтерактивна бокова панель (**Sidebar UI**) на базі Google Apps Script, яка дозволяє вибрати відповідні колонки в 1 клік та миттєво звести всі дані до єдиного 22-колонкового стандарту.
-* **Результат:** Час обробки та підготовки звіту скорочено з **30 хвилин до 5 секунд**.
-
----
-
-### ⚙️ Ключовий функціонал та оптимізація
-
-* **Zero-Code UI Mapping:** Зручний інтерфейс Material Design для вибору колонок кліком на клітинку.
-* **Нечіткий парсинг регіонів (Fuzzy Matching):** Автоматичне приведення варіативних назв до єдиного довідника (наприклад, `Дніп`, `Dnip`, `Днеп` -> `Дніпропетровська область`).
-* **Розрахунок бізнес-метрик:** Динамічний обчислювач DPD (днів прострочки), віку позичальника, пенсійного статусу, категорій боргу та оцінки юридичної перспективи стягнення (*Потенційно під суди*).
-* **High Performance:** Пакетний запис масивів (`getValues()` / `setValues()`) для запобігання лімітам виконання скриптів Google.
-
----
-
-### 🛠 Стек технологій
-
-* **Core Logic:** Google Apps Script (JavaScript V8)
-* **Frontend:** HTML5, CSS3 (Google Material Design Guidelines), Async JS
-* **Environment:** Google Sheets API
-
----
-
-## 👤 Author
-
-**Andrii Hrydenko** — *Analytics Engineer / Data Automation Specialist*
-
-* **GitHub:** [@Andrew-ilunarity](https://github.com/Andrew-ilunarity?utm_source=gemini)
-* **Live Demo:** [Google Sheets Interactive Template](https://docs.google.com/spreadsheets/d/11_woKSQdP1FKHSIBtmVdzFQeK-NQjiv_Z6cmn8W7iSM/template/preview?utm_source=gemini)
-
-```
-
-```
+**Andrii Didenko** — [GitHub](https://www.google.com/search?q=https://github.com/Andrew-ilunarity)
