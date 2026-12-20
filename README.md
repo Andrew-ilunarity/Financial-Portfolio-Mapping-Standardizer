@@ -17,10 +17,13 @@ A Google Sheets sidebar workflow that normalizes heterogeneous credit and tender
 - **Domain Normalization & Stratification:** Normalizes regional variants, calculates DPD and borrower age, and buckets debt, principal, ratios, and risk flags.
 
 ## Quick Start & Sample Verification
-1. Open the [Live Google Sheets Template](https://docs.google.com/spreadsheets/d/11_woKSQdP1FKHSIBtmVdzFQeK-NQjiv_Z6cmn8W7iSM/template/preview?utm_source=gemini) (contains synthetic sample data) and create a copy.
+1. Open the [Live Google Sheets Template](https://docs.google.com/spreadsheets/d/11_woKSQdP1FKHSIBtmVdzFQeK-NQjiv_Z6cmn8W7iSM) (contains synthetic sample data) and create a copy.
 2. In the top menu, select **Мапінг портфеля → Відкрити панель мапінгу**.
 3. Approve the Google authorization prompt on first run if requested.
 4. *(Formal check)* Run the mapper against the synthetic sheet data (or compare with the sample fixture in `samples/`) to verify the 22-column output schema.
+<img width="1280" height="893" alt="image" src="https://github.com/user-attachments/assets/1f6c7b93-86e6-4a2e-8636-83ada2741088" />
+<img width="1280" height="473" alt="image" src="https://github.com/user-attachments/assets/f26228b9-9dbf-4bf8-a1cf-44244c47875d" />
+
 
 ## Repository Structure
 Update paths below if your commit tree differs:
