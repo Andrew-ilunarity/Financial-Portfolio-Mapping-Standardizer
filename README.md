@@ -1,4 +1,3 @@
-```markdown
 # Financial Portfolio Mapping & Standardizer
 
 > **Status:** Active (Google Workspace add-on) · **Stack:** Google Apps Script (V8), HTML5, CSS3, Google Sheets API
